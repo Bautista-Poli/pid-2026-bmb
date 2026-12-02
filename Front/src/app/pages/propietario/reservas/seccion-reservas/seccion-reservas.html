@@ -63,6 +63,13 @@
                   Marcar ausente
                 </button>
               }
+              <button
+                  type="button"
+                  class="boton-indicacion"
+                  (click)="darIndicacion.emit(reserva)"
+                >
+                  Dar indicacion
+                </button>
               <ng-container [ngTemplateOutlet]="calificacion" [ngTemplateOutletContext]="{ $implicit: reserva }" />
               @switch (sinAcciones(reserva)) {
                 @case ('CODIGO') {

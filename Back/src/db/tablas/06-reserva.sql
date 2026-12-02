@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS reserva (
   -- Aviso para el conductor cuando un bloqueo o un auto excedido lo reasigna a
   -- otra cochera o, sin alternativa, cancela su reserva.
   motivo_reasignacion VARCHAR(300),
+  indicaciones VARCHAR(300),
 
   created_at    TIMESTAMPTZ       NOT NULL DEFAULT now(),
 

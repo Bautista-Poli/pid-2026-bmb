@@ -7,6 +7,7 @@ import {
   MotivoDenunciaResena,
   NuevaCalificacion,
   NuevaCalificacionConductor,
+  NuevaIndicacion,
   PeriodoReputacion,
   ReputacionConductor,
   ReputacionEstacionamiento,
@@ -42,6 +43,15 @@ export class CalificacionService {
       .pipe(map(() => undefined));
   }
 
+/** POST /api/reservas/:id/indicacion (propietario) */
+   darIndicacion(id: Id, datos: NuevaIndicacion): Observable<void> {
+    const comentario = datos.comentario.trim();
+    return this.http
+      .post<unknown>(`/${id}/indicacion`, {
+        ...(comentario ? { comentario } : {}),
+      })
+      .pipe(map(() => undefined));
+  }
   /** `GET /api/reservas/mi-reputacion` (conductor): lo que le pusieron los propietarios. */
   miReputacion(): Observable<ReputacionConductor> {
     return this.http

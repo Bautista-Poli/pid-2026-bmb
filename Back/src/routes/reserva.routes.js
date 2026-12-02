@@ -45,5 +45,10 @@ router.patch('/:id/ausente', ...soloPropietario, reservaController.marcarAusente
 // El operador escanea (o tipea) el QR de la reserva al entrar y al salir.
 router.get('/acceso/:codigo', ...soloPropietario, reservaController.previaAcceso);
 router.post('/acceso', ...soloPropietario, validate(validarAcceso), reservaController.registrarAcceso);
+router.post(
+  '/:id/calificacion-conductor',
+  ...soloPropietario,
+  reservaController.darIndicacion,
+);
 
 export default router;

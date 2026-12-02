@@ -120,3 +120,32 @@ export async function crearDelPropietario(idReserva, idPropietario, datos) {
     }
   });
 }
+
+  export async function darIndicacion(idReserva, idPropietario, datos) {
+  return withTransaction(async (client) => {
+    const reserva = await reservaDelPropietario(client, idReserva, idPropietario);
+    
+    try {
+      const { rows: creadas } = await client.query(
+        `INSERT INTO calificacion
+           (id_reserva, autor, id_conductor, id_estacionamiento, puntaje, etiquetas, comentario)
+         VALUES ($1, 'PROPIETARIO', $2, $3, $4, $5, $6)
+         RETURNING id_calificacion, id_reserva, puntaje, etiquetas, comentario, created_at`,
+        [
+          idReserva,
+          reserva.id_conductor,
+          reserva.id_estacionamiento,
+          datos.puntaje,
+          datos.etiquetas ?? [],
+          datos.comentario ?? null,
+        ],
+      );
+      return creadas[0];
+    } catch (error) {
+      if (error.code === '23505') {
+        throw ApiError.conflict('Ya calificaste a este conductor en esta reserva');
+      }
+      throw error;
+    }
+  });
+}

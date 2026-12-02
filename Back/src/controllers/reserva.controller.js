@@ -62,3 +62,8 @@ export const calificarConductor = asyncHandler(async (req, res) => {
   const calificacion = await calificacionService.crearDelPropietario(req.params.id, req.usuario.id, req.body);
   res.status(201).json({ calificacion });
 });
+
+/** POST /api/reservas/:id/indicacion (propietario) */
+export const darIndicacion = asyncHandler(async (req, res) => {
+  res.json(await cicloService.darIndicacion(req.usuario.id, req.body));
+});

@@ -140,6 +140,10 @@ export interface NuevaReserva {
   /** Solo por hora; estadia y jornada terminan solas (12 h / 24 h despues). */
   horaHasta: HoraHHmm | null;
 }
+export interface NuevaIndicacion {
+  comentario: string;
+  
+}
 
 /** Query de `GET /api/estacionamientos/:id/disponibilidad`. */
 export interface ConsultaDisponibilidad {

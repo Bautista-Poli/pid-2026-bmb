@@ -5,6 +5,7 @@ import { Icono, Tarjeta } from '@app/components/ui';
 import { ETIQUETA_TIPO_VEHICULO, ICONO_TIPO_VEHICULO, ReservaDetallada } from '@app/models';
 import { avanzaConCodigo, puedeAvanzar, puedeMarcarAusente } from '@app/services/ciclo-reserva';
 import { desdeFechaISO } from '@app/utils/fecha.util';
+import { DarIndicacion } from '../Indicacion/indicacion';
 
 /**
  * Una seccion de Reservas (reservas.ts), por ejemplo "Pendientes": en desktop
@@ -17,7 +18,7 @@ import { desdeFechaISO } from '@app/utils/fecha.util';
 @Component({
   selector: 'app-seccion-reservas',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, NgTemplateOutlet, ConfirmarReserva, EstadoReserva, Icono, Tarjeta],
+  imports: [DatePipe, NgTemplateOutlet, ConfirmarReserva, EstadoReserva, Icono, Tarjeta, DarIndicacion],
   templateUrl: './seccion-reservas.html',
   styleUrl: './seccion-reservas.css',
   host: { style: 'display: contents' },
@@ -29,6 +30,7 @@ export class SeccionReservas {
   /** Como termino la confirmacion de una pendiente: aviso o error. */
   readonly confirmada = output<ResultadoReserva>();
   readonly marcarAusente = output<ReservaDetallada>();
+  readonly darIndicacion = output<ReservaDetallada>();
   readonly calificar = output<ReservaDetallada>();
 
   protected readonly iconoVehiculo = ICONO_TIPO_VEHICULO;

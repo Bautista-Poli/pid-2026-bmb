@@ -101,6 +101,16 @@ async function aplicarEgreso(client, reserva) {
   await cambiarEstado(client, reserva, ESTADOS_RESERVA.FINALIZADA);
 }
 
+async function darIndicacion(client, reserva) {
+  
+  if (reserva.estado === ESTADOS_RESERVA.PENDIENTE) {
+    throw ApiError.conflict('Primero hay que confirmar la reserva');
+  }
+
+  await client.query('UPDATE reserva SET motivo_reasignacion = "EL ingres es por la derecha" WHERE id_reserva = $1', [reserva.id_reserva]);
+}
+
+
 /* ----------------------- ingreso y egreso por codigo -----------------------
    El conductor muestra el QR de su reserva al entrar y al salir; el operador
    (hoy, el propietario) lo escanea o tipea el codigo. El mismo codigo sirve

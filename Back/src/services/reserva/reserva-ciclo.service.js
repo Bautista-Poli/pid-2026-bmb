@@ -194,7 +194,7 @@ export async function actualizarInstrucciones(idReserva, instruccion) {
   if (instruccion.length<1||instruccion.length>300) throw ApiError.badRequest("Debe ser entre 0 y 300 caracteres")
   const { rows } = await query(
     `UPDATE reserva SET instrucciones = $1
-      WHERE id_reserva = $2
+      WHERE id_reserva = $2 AND estado IN ('CONFIRMADA')
       RETURNING *`,                                  
     [instruccion, idReserva],                   
   );

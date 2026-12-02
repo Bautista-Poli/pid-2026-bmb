@@ -36,7 +36,7 @@ export const selectDetalle = ({ conCodigo = false, vista = 'PROPIETARIO' } = {})
          r.id_cochera, c.identificador AS cochera,
          c.sector AS cochera_sector, c.cubierta AS cochera_cubierta,
          e.id_estacionamiento, e.nombre AS estacionamiento, e.direccion,
-         r.modalidad, r.precio_total, r.motivo_reasignacion,${conCodigo ? ' r.codigo_acceso,' : ''}
+         r.modalidad, r.precio_total, r.motivo_reasignacion,r.instrucciones,${conCodigo ? ' r.codigo_acceso,' : ''}
          r.id_abono, a.turno::text AS turno_abono,
          u.nombre AS conductor_nombre, u.apellido AS conductor_apellido,
          -- Calificacion: el promedio que dio (null si no califico) y si todavia puede.

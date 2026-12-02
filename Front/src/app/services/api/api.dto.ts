@@ -202,6 +202,7 @@ export interface ReservaDto {
   precio_total: number;
   modalidad: ModalidadReserva | 'ABONO';
   motivo_reasignacion: string | null;
+  instrucciones:string|null;
   /** Solo en las respuestas al conductor. */
   codigo_acceso?: string;
   id_abono: string | null;

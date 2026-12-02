@@ -10,6 +10,7 @@
           <app-estado-reserva [reserva]="reserva" vista="CONDUCTOR" />
         </div>
         <p class="direccion">{{ direccion(reserva) }}</p>
+        @if (reserva.instrucciones) { <div>Dato: {{ reserva.instrucciones }}</div> }
         <p class="num-tabular horario">
           <ui-icono class="icono-horario" nombre="reloj" [tamano]="15" />
           {{ reserva.horaDesde }} – {{ reserva.horaHasta }}

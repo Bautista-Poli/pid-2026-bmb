@@ -364,6 +364,7 @@ export function aReserva(dto: ReservaDto): ReservaDetallada {
     ingresoEn: dto.ingreso_real,
     egresoEn: dto.egreso_real,
     motivoReasignacion: dto.motivo_reasignacion,
+    instrucciones:dto.instrucciones,
     codigoAcceso: dto.codigo_acceso ?? null,
     calificable: dto.calificable ?? false,
     calificacionPromedio: dto.calificacion_promedio ?? null,

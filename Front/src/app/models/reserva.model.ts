@@ -100,6 +100,7 @@ export interface Reserva {
   egresoEn: FechaHoraISO | null;
   /** Aviso cuando el bloqueo de la cochera original la reasignó o, sin alternativa, la canceló. */
   motivoReasignacion: string | null;
+  instrucciones:string|null;
   /**
    * Codigo del QR de la reserva: lo muestra el conductor y lo escanea el operador.
    * Solo viene en las reservas del conductor; el propietario no lo tiene (null)

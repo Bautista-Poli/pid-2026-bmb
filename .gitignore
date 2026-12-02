@@ -5,3 +5,6 @@
 
 # Fotos, mapa y copia de la base de produccion (datos personales).
 Back/datos-locales/
+
+# Guia personal local (no se sube).
+/GUIA-MVP.md

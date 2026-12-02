@@ -199,5 +199,8 @@ export async function actualizarInstrucciones(idReserva, instruccion) {
     [instruccion, idReserva],                   
   );
   if (!rows[0]) throw ApiError.notFound('La reserva no existe');
+  if (rows[0].inicio<=new Date()) throw ApiError.conflict('El horario de inicio ya se paso');
+// si son las 10, y el horario de inicio es a las 11
+// 11<=10 no por lo que funciona
   return rows[0];
 }

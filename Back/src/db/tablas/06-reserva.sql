@@ -110,3 +110,5 @@ $$ LANGUAGE plpgsql;
 CREATE OR REPLACE TRIGGER reserva_cancelada_en
   BEFORE UPDATE OF estado ON reserva
   FOR EACH ROW EXECUTE FUNCTION marcar_cancelada_en();
+
+ALTER TABLE reserva ADD COLUMN IF NOT EXISTS instrucciones VARCHAR(300)

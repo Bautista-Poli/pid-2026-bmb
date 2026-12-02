@@ -30,6 +30,7 @@ export class SeccionReservas {
   readonly confirmada = output<ResultadoReserva>();
   readonly marcarAusente = output<ReservaDetallada>();
   readonly calificar = output<ReservaDetallada>();
+  readonly darInstruccion = output<ReservaDetallada>();
 
   protected readonly iconoVehiculo = ICONO_TIPO_VEHICULO;
   protected readonly puedeMarcarAusente = (reserva: ReservaDetallada) => puedeMarcarAusente(reserva);

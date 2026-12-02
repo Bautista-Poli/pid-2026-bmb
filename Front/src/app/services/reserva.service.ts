@@ -97,6 +97,11 @@ export class ReservaService {
     return this.transicion(id, 'confirmar');
   }
 
+  actualizarInstrucciones(id: Id, instruccion: string): Observable<unknown> {
+    return this.http.patch(`${this.ruta}/${id}/instrucciones`, { instruccion });   
+    
+  }
+
   /** `PATCH /api/reservas/:id/ausente`: no-show a mano, si el conductor avisó que no viene. */
   marcarAusente(id: Id): Observable<Reserva> {
     return this.transicion(id, 'ausente');

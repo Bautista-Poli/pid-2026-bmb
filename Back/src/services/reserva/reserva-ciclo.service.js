@@ -189,3 +189,15 @@ export async function registrarAcceso(idPropietario, { codigo }) {
     return { accion, reserva: await obtenerDetalle(client, reserva.id_reserva, { conCodigo: true }) };
   });
 }
+
+export async function actualizarInstrucciones(idReserva, instruccion) {
+  if (instruccion.length<1||instruccion.length>300) throw ApiError.badRequest("Debe ser entre 0 y 300 caracteres")
+  const { rows } = await query(
+    `UPDATE reserva SET instrucciones = $1
+      WHERE id_reserva = $2
+      RETURNING *`,                                  
+    [instruccion, idReserva],                   
+  );
+  if (!rows[0]) throw ApiError.notFound('La reserva no existe');
+  return rows[0];
+}

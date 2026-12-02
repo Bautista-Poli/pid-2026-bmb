@@ -39,6 +39,10 @@ router.post(
 // El ciclo lo maneja el propietario de la cochera. El ingreso y el egreso
 // solo se registran con el codigo de la reserva (ver /acceso, abajo).
 router.patch('/:id/confirmar', ...soloPropietario, reservaController.confirmar);
+
+router.patch('/:id/instrucciones', ...soloPropietario, reservaController.actualizarInstrucciones);
+
+
 // No-show a mano, si el conductor avisó que no viene (el automatico lo hace la revision de vencimientos).
 router.patch('/:id/ausente', ...soloPropietario, reservaController.marcarAusente);
 

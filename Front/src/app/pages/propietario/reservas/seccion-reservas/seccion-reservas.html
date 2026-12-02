@@ -51,6 +51,7 @@
             </td>
             <td class="td">
               <app-estado-reserva [reserva]="reserva" />
+              <button type="button" (click)="darInstruccion.emit(reserva)">Dar Instrucciones</button>
             </td>
             <td class="td-ultima">
               <app-confirmar-reserva [reserva]="reserva" (resultado)="confirmada.emit($event)" />

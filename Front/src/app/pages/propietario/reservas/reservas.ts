@@ -10,6 +10,7 @@ import { EstadoReserva, Estacionamiento, ReservaDetallada } from '@app/models';
 import { AuthService } from '@app/services/auth.service';
 import { EstacionamientoService } from '@app/services/estacionamiento.service';
 import { ReservaService } from '@app/services/reserva.service';
+import { FormsModule } from '@angular/forms';
 
 /**
  * Secciones en el orden en que se muestran, una debajo de la otra: nunca una
@@ -37,7 +38,7 @@ const SECCIONES: { clave: string; titulo: string; estados: EstadoReserva[] }[] =
 @Component({
   selector: 'app-reservas',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FiltrosReservas, SeccionReservas, CalificarConductor, MarcarAusente, Cargando, EstadoVacio],
+  imports: [FiltrosReservas, SeccionReservas, CalificarConductor, MarcarAusente, Cargando, EstadoVacio,FormsModule],
   templateUrl: './reservas.html',
   styleUrl: './reservas.css',
 })
@@ -48,6 +49,8 @@ export class Reservas {
 
   /** Lo elegido en los filtros (filtros-reservas/). */
   protected readonly filtro = signal<FiltroReservas>(SIN_FILTRO);
+
+  protected readonly instru = signal('');
 
   protected readonly recursoEstacionamientos = rxResource({
     params: () => this.auth.usuario()?.id,
@@ -105,4 +108,12 @@ export class Reservas {
       aviso: reserva ? `Calificaste al conductor de ${reserva.vehiculo.patente}.` : 'Calificaste al conductor.',
     });
   }
+
+  protected actualizarInstrucciones(reserva: ReservaDetallada): void {
+    this.reservas.actualizarInstrucciones(reserva.id, this.instru()).subscribe({   // sin subscribe NO sale
+      next: () => window.location.reload(),
+      error: (e: Error) => alert(e.message),
+    });
+  }
+
 }

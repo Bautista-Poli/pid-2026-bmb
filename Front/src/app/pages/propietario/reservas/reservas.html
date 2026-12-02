@@ -11,6 +11,10 @@
           Gestioná y consultá todas las reservas de tus estacionamientos.
         </p>
       </div>
+      <label class="campo">
+        <span class="label-campo">Instrucciones a dar</span>
+        <input [ngModel]="instru()" (ngModelChange)="instru.set($event)" />
+      </label>
 
       <app-filtros-reservas
         [estacionamientos]="recursoEstacionamientos.value()"
@@ -56,6 +60,7 @@
           (confirmada)="alTerminar($event)"
           (marcarAusente)="aMarcarAusente.set($event)"
           (calificar)="aCalificar.set($event)"
+          (darInstruccion)="actualizarInstrucciones($event)"
         />
       }
     }
